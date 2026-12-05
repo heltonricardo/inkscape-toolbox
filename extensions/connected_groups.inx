@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>Group Touching Objects</name>
+  <id>org.helton.connected_groups</id>
+  <param name="max_gap" type="float" min="0" max="1000" gui-text="Maximum Gap (px)">0</param>
+  <effect>
+    <object-type>all</object-type>
+    <effects-menu>
+      <submenu name="Arrange"/>
+    </effects-menu>
+  </effect>
+  <script>
+    <command location="inx" interpreter="python">connected_groups.py</command>
+  </script>
+</inkscape-extension>

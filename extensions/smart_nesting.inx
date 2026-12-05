@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>Smart Nesting</name>
+  <id>org.heton.smart_nesting</id>
+  <param name="margin" type="float" min="0" max="1000" precision="2" gui-text="Page margin (mm):">10</param>
+  <param name="gap" type="float" min="0" max="1000" precision="2" gui-text="Object spacing (mm):">3</param>
+  <param name="step" type="float" min="0.1" max="90" precision="1" gui-text="Rotation step (degrees):">1</param>
+  <effect needs-live-preview="false">
+    <object-type>all</object-type>
+    <effects-menu>
+      <submenu name="Arrange"/>
+    </effects-menu>
+  </effect>
+  <script>
+    <command location="inx" interpreter="python">smart_nesting.py</command>
+  </script>
+</inkscape-extension>

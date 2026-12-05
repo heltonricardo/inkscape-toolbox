@@ -1,0 +1,11 @@
+[Unit]
+Description=Inkscape auto theme
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/inkscape-autotheme
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
