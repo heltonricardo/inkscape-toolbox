@@ -1,5 +1,6 @@
 [Unit]
 Description=Inkscape auto theme
+PartOf=graphical-session.target
 After=graphical-session.target
 
 [Service]
@@ -8,4 +9,4 @@ Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=default.target
+WantedBy=graphical-session.target

@@ -62,11 +62,14 @@ Inkscape does not follow the system dark/light preference on its own. `autotheme
 How it works:
 
 - Listens for the `color-scheme` change signal from `xdg-desktop-portal` (no polling loop).
-- Falls back to `kreadconfig6` / `kreadconfig5` when the portal does not report a scheme.
+- Detects the current scheme from the portal, falling back to `kreadconfig6` / `kreadconfig5` (KDE) and then `gsettings` (GNOME and GTK-based desktops).
 - Updates both Flatpak and native preferences files.
 - Inkscape rewrites its preferences on exit, so if it is open the change is deferred and applied as soon as it closes. The new theme is used on the next launch.
+- The service is bound to `graphical-session.target`, so it starts only after the graphical session is ready.
 
-Requirements: systemd (user session), `gdbus` (`libglib2.0-bin` / `glib2`), and a desktop with portal color-scheme support (GNOME 42+, KDE Plasma 5.24+).
+Requirements: systemd (user session) with `graphical-session.target` activated by the desktop (GNOME, KDE Plasma 6, Sway and Hyprland with systemd integration), and `gdbus` (`libglib2.0-bin` / `glib2`). Color-scheme detection works with portal support (GNOME 42+, KDE Plasma 5.24+) or with `gsettings` / `kreadconfig`.
+
+Not supported by the installer: systems without systemd (Alpine, Void) and window managers that do not activate `graphical-session.target` (plain i3 or Openbox). On those, run `autotheme/inkscape-autotheme` from the window manager's autostart instead.
 
 ```
 ./install.sh --theme

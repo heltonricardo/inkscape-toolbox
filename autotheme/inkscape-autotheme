@@ -38,6 +38,14 @@ def system_is_dark():
         out = run([tool, "--file", "kdeglobals", "--group", "General", "--key", "ColorScheme"])
         if out.strip():
             return "dark" in out.lower()
+    out = run(["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"])
+    if "prefer-dark" in out:
+        return True
+    if "prefer-light" in out or "default" in out:
+        return False
+    out = run(["gsettings", "get", "org.gnome.desktop.interface", "gtk-theme"])
+    if out.strip():
+        return "dark" in out.lower()
     return None
 
 
